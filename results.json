@@ -1,0 +1,73 @@
+{
+  "langchain": "1.6.0",
+  "tools": 240,
+  "queries": 240,
+  "tokenizer": "cl100k_base (proxy, labeled)",
+  "recall_at_k": {
+    "1": 0.25,
+    "3": 0.7417,
+    "5": 0.9875,
+    "10": 0.9958
+  },
+  "retrieve_ms_p50": 1.239,
+  "retrieve_ms_p95": 1.591,
+  "misses_at_5": [
+    {
+      "query": "add a new query run for the data team",
+      "gold": "data_create_query_run",
+      "top5": [
+        "data_archive_dashboard",
+        "data_archive_dataset",
+        "data_create_dashboard",
+        "data_create_dataset",
+        "data_export_dataset"
+      ]
+    },
+    {
+      "query": "change the details on an existing query run",
+      "gold": "data_update_query_run",
+      "top5": [
+        "data_create_schema_change",
+        "data_export_schema_change",
+        "data_search_schema_change",
+        "data_update_schema_change",
+        "data_archive_query_run"
+      ]
+    },
+    {
+      "query": "download query run data as a spreadsheet file",
+      "gold": "data_export_query_run",
+      "top5": [
+        "legal_archive_matter_file",
+        "legal_export_matter_file",
+        "legal_search_matter_file",
+        "legal_update_matter_file",
+        "data_archive_dashboard"
+      ]
+    }
+  ],
+  "miss_count_at_5": 3,
+  "tokens_full_catalog": 45324,
+  "tokens_per_tool_mean": 188.8,
+  "tokens_search_only": 58,
+  "tokens_search_plus_top5": 1003,
+  "reduction_x": 45.2,
+  "daily_10k_full_astra": 3625.92,
+  "daily_10k_search_top5_astra": 80.24,
+  "daily_10k_full_cached": 181.3,
+  "daily_10k_search_top5_cached": 4.01,
+  "e2e": {
+    "bind": [
+      "Found tools, now available to call:\n- billing_archive_invoice: Archive a invoice in the billing system. Use for billing workflows involving invoice records, including validation, audit logging, and pe",
+      "billing_create_invoice executed for inv-9"
+    ],
+    "dispatch": [
+      "Found tools. Run one with call_tool(name, arguments):\n[\n {\n  \"name\": \"billing_archive_invoice\",\n  \"description\": \"Archive a invoice in the billing system. Use for billing workflows involving invoice r",
+      "billing_create_invoice executed for inv-9"
+    ],
+    "hidden_direct_call": [
+      "billing_create_invoice executed for inv-9"
+    ]
+  },
+  "gold_tool": "billing_create_invoice"
+}
